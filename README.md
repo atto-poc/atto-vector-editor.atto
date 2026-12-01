@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Path model, transform tree, geometry evaluator, renderer. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Implement lines and cubic Bézier paths, affine transforms, bounds and hit test with documented tolerance; deterministic SVG subset export.
+
+### Executable acceptance workload
+Create shapes, transform/group/undo, compare sampled geometry and save/reload; test degenerate paths.
+
+### Formal obligations
+Transform composition, finite coordinates and tolerance-bound geometry. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Paths/sec, hit-test p99 and rendering memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
